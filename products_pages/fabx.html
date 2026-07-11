@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FABX — AI-Powered File Intelligence & Reverse Engineering</title>
+    
+    <!-- Premium Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Mermaid.js for Diagrams -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            theme: 'base',
+            themeVariables: {
+                background: '#090d16',
+                primaryColor: '#1e293b',
+                primaryTextColor: '#f8fafc',
+                lineColor: '#334155',
+                fontSize: '13px',
+                fontFamily: 'Geist Mono, monospace'
+            },
+            flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'linear' }
+        });
+    </script>
+
+    <style>
+        :root {
+            --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+            
+            --bg-dark: #000000;
+            --bg-light: #ffffff;
+            --border-glow: rgba(255, 255, 255, 0.08);
+            
+            --text-pure: #ffffff;
+            --text-muted: #888888;
+            --text-light-dark: #111111;
+            --text-light-muted: #666666;
+            
+            --tech-green: #10b981;
+            --tech-purple: #8b5cf6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            color: var(--text-pure);
+            overflow-x: hidden;
+        }
+
+        /* Ambient Side Glows (Apple/Vercel Matrix style) */
+        .ambient-glow-left {
+            position: fixed;
+            top: 25%;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 1;
+            animation: pulseGlow 8s infinite alternate;
+        }
+
+        .ambient-glow-right {
+            position: fixed;
+            top: 60%;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 1;
+            animation: pulseGlow 12s infinite alternate-reverse;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Navigation Bar */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            height: 64px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.03em;
+            color: var(--text-pure);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            background: rgba(255,255,255,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--tech-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-pure);
+        }
+
+        /* Hero Landing */
+        .hero {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 180px 24px 120px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), rgba(139, 92, 246, 0.15));
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            border-radius: 100px;
+            color: #d1d5db;
+            margin-bottom: 32px;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #ffffff 0%, #a3a3a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background: var(--text-pure);
+            color: #000000;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        /* Live Operational Pipeline Simulation Widget */
+        .live-panel {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            background: rgba(10, 10, 10, 0.6);
+            border: 1px solid var(--border-glow);
+            border-radius: 14px;
+            padding: 24px;
+            font-family: var(--font-mono);
+            text-align: left;
+            font-size: 0.8rem;
+            color: #a3a3a3;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: #333; }
+        .dot.green { background: var(--tech-green); }
+
+        /* The Premium Shift: Clean Light Grid Blend Layer */
+        .light-wrapper {
+            background-color: var(--bg-light);
+            color: var(--text-light-dark);
+            padding: 100px 0;
+            position: relative;
+            z-index: 10;
+            border-radius: 32px 32px 0 0;
+            box-shadow: 0 -20px 40px rgba(0,0,0,0.4);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--tech-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+            color: var(--text-light-dark);
+        }
+
+        .section-desc {
+            font-size: 1.15rem;
+            color: var(--text-light-muted);
+            max-width: 760px;
+            margin-bottom: 48px;
+            line-height: 1.6;
+        }
+
+        /* Minimalist Vercel-Style Border Grid Cards */
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1px;
+            background-color: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 80px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .v-card {
+            background: #ffffff;
+            padding: 40px;
+            transition: background 0.2s ease;
+        }
+
+        .v-card:hover {
+            background: #fafafa;
+        }
+
+        .v-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .v-card p {
+            font-size: 0.95rem;
+            color: var(--text-light-muted);
+            line-height: 1.5;
+        }
+
+        /* Format Pills */
+        .pill-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 16px;
+        }
+
+        .pill {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            color: #334155;
+        }
+
+        /* Diagrams Container (Vercel-style terminal view) */
+        .diagram-container {
+            background: #090d16;
+            border-radius: 12px;
+            padding: 32px;
+            margin: 32px 0 64px;
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .diag-header {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Tabbed Interfaces for Workflows */
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-light-muted);
+            cursor: pointer;
+            position: relative;
+            font-family: var(--font-sans);
+        }
+
+        .tab-btn.active {
+            color: var(--text-light-dark);
+            font-weight: 600;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #000000;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Technical Code Formatting */
+        pre {
+            background: #000000;
+            color: #f8fafc;
+            padding: 24px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin: 16px 0;
+        }
+
+        .inline-code {
+            font-family: var(--font-mono);
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Elegant FAQ Accordion */
+        .faq-wrap {
+            margin-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .faq-row {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .faq-head {
+            width: 100%;
+            padding: 24px 0;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-head::after {
+            content: '↓';
+            font-size: 1rem;
+            color: var(--text-light-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .faq-row.active .faq-head::after {
+            transform: rotate(-180deg);
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s cubic-bezier(0, 1, 0, 1);
+            padding-right: 40px;
+        }
+
+        .faq-row.active .faq-body {
+            max-height: 1000px;
+            padding-bottom: 24px;
+        }
+
+        .faq-body p {
+            color: var(--text-light-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        /* Safety Warnings */
+        .alert-box {
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 32px 0;
+        }
+
+        .alert-box h4 { color: #92400e; font-size: 1rem; margin-bottom: 4px; font-weight: 600;}
+        .alert-box p { color: #78350f; font-size: 0.9rem; margin: 0; }
+
+        /* Premium Minimalist Footer */
+        footer {
+            background: var(--bg-dark);
+            padding: 80px 24px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-brand {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .dev-tag {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-top: 16px;
+            background: linear-gradient(90deg, #10b981 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media(max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Subtle Glows -->
+    <div class="ambient-glow-left"></div>
+    <div class="ambient-glow-right"></div>
+
+    <!-- Apple-style Blurred Sticky Navbar -->
+    <nav class="nav-container">
+        <div class="nav-content">
+            <a href="#" class="nav-logo">FABX <span>v1.0</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="https://github.com/avarshvir/FABX">Download</a></li>
+                <li><a href="#formats">Formats</a></li>
+                <li><a href="#workflows">Workflows</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Clean Minimalism Hero Landing -->
+    <header class="hero">
+        <div class="hero-badge">AI powered reverse engineering software - Open Source</div>
+        <h1 class="hero-title">File intelligence,<br>instantly decoded.</h1>
+        <p class="hero-subtitle">Transform compiled binaries, black-box ML checkpoints, internal relational databases, and obscure configuration structures into immediate structural telemetry and clear human insights.</p>
+        <a href="https://github.com/avarshvir/FABX" class="cta-button">Download and Install</a>
+        <!---<a href="#about" class="cta-button">Explore Documentation</a>--->
+        
+
+        <!-- Dynamic Live Stream Analytics Sandbox Widget -->
+        <div class="live-panel">
+            <div class="panel-header">
+                <div class="dots"><div class="dot green"></div><div class="dot"></div><div class="dot"></div></div>
+                <div>fabx --stream --local-inference</div>
+            </div>
+            <div id="live-terminal-text">Initializing local reverse engineering pipeline pipeline...<br>[READY] Monitoring file ingestion channels...</div>
+        </div>
+    </header>
+
+    <!-- Transition to Premium Light/Grey Aesthetic -->
+    <main class="light-wrapper">
+        <div class="container">
+
+            <!-- About Section -->
+            <section id="about">
+                <span class="section-meta">01 // Architecture Vision</span>
+                <h2 class="section-title">The Engineering Goal</h2>
+                <p class="section-desc">FABX bridges the gap between opaque application files and the engineers analyzing them. By parsing absolute structures statically and supplying unified data matrices to isolated local LLM instances (Ollama), it replaces classical brute force hex inspection with actionable structural logs.</p>
+                
+                <div class="v-grid">
+                    <div class="v-card">
+                        <h3>Telemetry Extraction</h3>
+                        <p>Automatically isolates internal layers, schemas, compiled symbols, and metadata records without relying on remote network pipelines.</p>
+                    </div>
+                    <div class="v-card">
+                        <h3>Topographical Layouts</h3>
+                        <p>Transforms raw relationship maps and code execution channels into cleanly mapped interactive NetworkX visualizations.</p>
+                    </div>
+                    <div class="v-card">
+                        <h3>Local LLM Synthesis</h3>
+                        <p>Uses localized Llama models via Ollama to generate behavioral reports, security indicators, and best-effort pseudo-code logic.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Format Ecosystem Matrix -->
+            <section id="formats">
+                <span class="section-meta">02 // Data Coverage</span>
+                <h2 class="section-title">Supported File Formats</h2>
+                <p class="section-desc">FABX identifies structural headers natively to match target file streams to custom parsing modules.</p>
+
+                <div class="v-grid">
+                    <div class="v-card">
+                        <h3>Application Binaries</h3>
+                        <p>Deep file header decomposition and structural analysis.</p>
+                        <div class="pill-box">
+                            <span class="pill">.exe</span><span class="pill">.dll</span><span class="pill">.elf</span><span class="pill">.so</span><span class="pill">.bin</span>
+                        </div>
+                    </div>
+                    <div class="v-card">
+                        <h3>Machine Learning Models</h3>
+                        <p>Extracts layer weights, shapes, and node properties.</p>
+                        <div class="pill-box">
+                            <span class="pill">.onnx</span><span class="pill">.pt</span><span class="pill">.pth</span><span class="pill">.pkl</span><span class="pill">.joblib</span>
+                        </div>
+                    </div>
+                    <div class="v-card">
+                        <h3>Storage &amp; Config Trees</h3>
+                        <p>Parses schemas, keys, and hierarchical arrays.</p>
+                        <div class="pill-box">
+                            <span class="pill">.db</span><span class="pill">.sqlite</span><span class="pill">.json</span><span class="pill">.yaml</span><span class="pill">.toml</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Complete System Architecture Pipeline Diagram Map -->
+            <section id="architecture-diagram">
+                <span class="section-meta">03 // Core Topography</span>
+                <h2 class="section-title">Overall System Pipeline</h2>
+                <p class="section-desc">A continuous stream from ingestion to interactive visualization and local semantic interpretation.</p>
+                <div class="diagram-container">
+                    <div class="diag-header">CORE INTERNALS ENGINE PIPELINE</div>
+                    <div class="mermaid">
+                    flowchart LR
+                        File[Uploaded Asset] --> Detector[FABX Structural Detector]
+                        Detector --> Route{Module Router}
+                        Route --> Exe[Executable Engine]
+                        Route --> ML[ML Model Parser]
+                        Route --> DB[DB Schema Engine]
+                        Route --> Struct[Config Struct Parser]
+                        Exe & ML & DB & Struct --> Block[Unified Telemetry Block]
+                        Block --> Vis[NetworkX Graphics Map]
+                        Block --> Prompt[Compact Prompt Builder]
+                        Prompt --> Ollama[Ollama Inference Core]
+                        Vis & Ollama --> UI[NiceGUI Web Portal View]
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dedicated Analysis Domains Tabs View -->
+            <section id="workflows">
+                <span class="section-meta">04 // Domain Processing</span>
+                <h2 class="section-title">Analytical Lifecycles</h2>
+                <p class="section-desc">Toggle through deep parsing mechanics built for each dedicated domain ecosystem pipeline.</p>
+
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab(event, 'wf-exe')">Binaries</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'wf-ml')">ML Frameworks</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'wf-db')">Databases</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'wf-struct')">Config Trees</button>
+                </div>
+
+                <!-- Executable Workflow -->
+                <div id="wf-exe" class="tab-pane active">
+                    <p class="section-desc" style="font-size:1rem;">Processes cross-compiled executables using headless Rizin engines to capture instructions prior to localized AI behavior profiling.</p>
+                    <div class="diagram-container">
+                        <div class="mermaid">
+                        flowchart TD
+                            A[Binary File] --> B[Headless Rizin Core Engine]
+                            B --> C{Target View State}
+                            C -->|Decompiler| D[Decompiled C Code]
+                            C -->|Asm Assembly| E[ASM Opcode Strings]
+                            C -->|Raw Maps| F[HEX Data Array]
+                            D & E & F --> G[Ollama Prompt Evaluator]
+                            G --> H[Anomalous Signal Logs / Best-Effort Code Reconstruction]
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ML Workflow -->
+                <div id="wf-ml" class="tab-pane">
+                    <p class="section-desc" style="font-size:1rem;">Extracts neural matrix layer shapes, operator chains, and parameters while enforcing strict validation thresholds.</p>
+                    <div class="diagram-container">
+                        <div class="mermaid">
+                        flowchart TD
+                            A[Model Framework File] --> B[Structural Graph Operator Engine]
+                            B --> C[Layer Names &amp; Activation Shapes]
+                            B --> D[Tensor Weight Counts]
+                            B --> E[Pickle Opcodes Safety Verification]
+                            C & D & E --> F[Plotly/NetworkX Model Visualization]
+                            F --> G[Ollama Architectural Summary Generation]
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DB Workflow -->
+                <div id="wf-db" class="tab-pane">
+                    <p class="section-desc" style="font-size:1rem;">Opens isolated relational storage in explicit read-only configuration modes to map logical database design layout entities.</p>
+                    <div class="diagram-container">
+                        <div class="mermaid">
+                        flowchart LR
+                            DBFile[SQLite Binary] --> Conn[Isolated Read-Only Channel]
+                            Conn --> Meta[Schema Metadata / View Keys Extraction]
+                            Meta --> ER[Entity-Relationship Topographical Map]
+                            Meta --> AI[AI Context Behavioral Summary]
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Structured Config Workflow -->
+                <div id="wf-struct" class="tab-pane">
+                    <p class="section-desc" style="font-size:1rem;">Maps hierarchical property nodes to track element structural layout limits, leaf keys, and array constraints.</p>
+                    <div class="diagram-container">
+                        <div class="mermaid">
+                        flowchart LR
+                            Config[JSON / TOML Asset] --> Parser[Matrix Tree Structural Engine]
+                            Parser --> Metrics[Nested Depth &amp; Node Count Calculations]
+                            Metrics --> Render[Plotly Interface Property Tree Graph]
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Setup Operations Guides -->
+            <section id="installation">
+                <span class="section-meta">05 // Orchestration</span>
+                <h2 class="section-title">Deployment &amp; Setup</h2>
+                
+                <h3>Core Platform Execution</h3>
+                <pre><code># Create runtime virtual ecosystem shell
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Apply required technical application packages
+pip install -r requirements.txt
+
+# Fire up local NiceGUI graphical server portal
+python app.py</code></pre>
+
+                <h3>Ollama Model Runner Integration</h3>
+                <pre><code># Fire up background inference engine host daemon
+ollama serve
+
+# Fetch target model execution weight block
+ollama pull llama3.1</code></pre>
+
+                <h3>Command-Line Interface Controls</h3>
+                <pre><code># Direct terminal testing run command execution
+python backend/analyzer.py test_files/test.json
+
+# Process specialized ML targets using deeper load parameters
+python backend/analyzer.py path/to/model.pkl --unsafe-load</code></pre>
+
+                <div class="alert-box">
+                    <h4>CRITICAL DESERIALIZATION WARNING</h4>
+                    <p>Enabling custom deserialization parsing blocks like Pickle, Joblib, or unchecked PyTorch states without isolated virtualization layers can introduce clear arbitrary code vulnerabilities. Use <span class="inline-code">--unsafe-load</span> exclusively on verifiable, trusted files.</p>
+                </div>
+            </section>
+
+            <!-- Interactive Accordion Engine FAQs -->
+            <section id="faq">
+                <span class="section-meta">06 // Technical Reference</span>
+                <h2 class="section-title">Frequently Asked Inquiries</h2>
+                
+                <div class="faq-wrap">
+                    <div class="faq-row">
+                        <button class="faq-head">Are file telemetry strings ever broadcast outside the local workstation?</button>
+                        <div class="faq-body">
+                            <p>No. FABX functions completely locally. File extraction filters, processing systems, network diagram generations, and LLM inference tasks (via Ollama) happen inside your device limits, ensuring complete data sovereignty.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-row">
+                        <button class="faq-head">How clean are the target C source logic reconstructions?</button>
+                        <div class="faq-body">
+                            <p>Reconstructions use best-effort structural evaluations. Because standard compilation engines strip syntax attributes, human variable labels, and type definitions, the generated pseudo-code blocks represent an approximate behavioral mapping rather than a line-by-line mirror of the original source.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-row">
+                        <button class="faq-head">Is this platform a standalone substitute for malware tools like Ghidra?</button>
+                        <div class="faq-body">
+                            <p>No, FABX functions as a rapid multi-format triage suite. It quickly processes varied file groups (binaries, databases, machine learning model weights) to generate automated documentation and interactive visual charts, allowing teams to gain initial structural context before performing deep manual analysis.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Roadmap Architecture Runway Expansion -->
+            <section id="roadmap">
+                <span class="section-meta">07 // Future Roadmap</span>
+                <h2 class="section-title">Future Horizons</h2>
+                <div class="v-grid" style="margin-top:24px;">
+                    <div class="v-card">
+                        <h3>Phase 1: Deep Call Graph Tracing</h3>
+                        <p>Integrating native interactive assembly control-flow block visuals and system-call paths directly inside the NiceGUI dashboard viewport layout.</p>
+                    </div>
+                    <div class="v-card">
+                        <h3>Phase 2: Virtual Bytecode Analyzers</h3>
+                        <p>Expanding the pipeline to natively parse frozen python execution distributions, Java archive layout dependencies, and browser web bundles.</p>
+                    </div>
+                    <div class="v-card">
+                        <h3>Phase 3: Sandbox Runtime Isolation</h3>
+                        <p>Deploying micro-sandboxing runtimes to safely run and evaluate suspicious model checkpoints without risking host security.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contributing and Compliance Matrix -->
+            <section id="contributing">
+                <span class="section-meta">08 // Community Governance</span>
+                <h2 class="section-title">Contributing &amp; Open Source Compliance</h2>
+                <p class="section-desc">Collaboration is highly encouraged. Developers are welcome to submit pull requests to implement new domain logic modules, add dynamic UI components, or fine-tune local prompt templates.</p>
+                <p class="section-desc" style="font-size:0.95rem;">This project is licensed under the terms of the <strong>GNU Affero General Public License v3.0</strong>.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Clean Apple-style Minimal Footer -->
+    <footer>
+        <div class="footer-brand">
+            <p>&copy; 2026 FABX Engine Project Platform. Open Source Ecosystem Compliance Architecture.</p>
+            <div class="dev-tag">Developed by Jaiho Labs X Jaiho Kernel</div>
+        </div>
+    </footer>
+
+    <!-- Interactive Behaviors Tab Management & Terminal Emulation Simulation Script Engine -->
+    <script>
+        // Workflow Tab Mechanics
+        function switchTab(evt, tabId) {
+            const container = evt.currentTarget.closest('#workflows');
+            container.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+            container.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+            
+            // Re-render mermaid views inside hidden layers if required
+            mermaid.init(undefined, container.querySelectorAll('.mermaid'));
+        }
+
+        // FAQ Interactive Accordion Mechanics
+        document.querySelectorAll('.faq-head').forEach(button => {
+            button.addEventListener('click', () => {
+                const row = button.parentElement;
+                row.classList.toggle('active');
+            });
+        });
+
+        // Simulation Widget Console Log Array Sequence Loader
+        const terminalTextArray = [
+            "Initializing local reverse engineering pipeline...",
+            "[READY] Monitoring file ingestion channels...",
+            "Listening on http://127.0.0.1:8080...",
+            "[STREAM] Awaiting file drops (.exe, .onnx, .sqlite, .json)...",
+            "Ollama integration active: leveraging model footprint [llama3.1] locally."
+        ];
+        let lineIdx = 2;
+        setInterval(() => {
+            const term = document.getElementById('live-terminal-text');
+            if(term) {
+                let timestamp = new Date().toISOString().slice(11,19);
+                let newLine = `<br>[${timestamp}] ${terminalTextArray[Math.floor(Math.random() * terminalTextArray.length)]}`;
+                term.innerHTML += newLine;
+                // Keep scroll bounded clean
+                if(term.innerHTML.split('<br>').length > 6) {
+                    term.innerHTML = term.innerHTML.split('<br>').slice(1).join('<br>');
+                }
+            }
+        }, 3500);
+    </script>
+</body>
+</html>

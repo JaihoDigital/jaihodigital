@@ -12,6 +12,21 @@
   ],
   "products": [
     {
+      "id": "fabx",
+      "name": "FABX",
+      "tagline": "AI Powered Reverse Engineering Software",
+      "category": "ai",
+      "status": "Live",
+      "version": "v1",
+      "developedBy": "Jaiho Labs",
+      "techStack": ["Reverse Engineering", "AI", "Security Analysis"],
+      "description": "Advanced AI-augmented reverse engineering framework. Strips raw software artifacts down to their structural properties, mappings, and behavioral traits using secure local LLMs.",
+      "features": ["AI", "Reverse Engineering", "ML Models Engineering", "Decompiler"],
+      "link": "products_pages/fabx.html",
+      "icon": "fa-robot",
+      "bannerGradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+    },
+    {
       "id": "crab-ai-llm",
       "name": "CRAB AI SLM",
       "tagline": "CRAB AI - Tiny Language Model",
