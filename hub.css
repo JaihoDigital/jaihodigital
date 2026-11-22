@@ -41,6 +41,9 @@
     /* Pink */
     --brand-media-bg: #FDF2F8;
 
+    --brand-digital: #f34a07;
+    --brand-digital-bg: #FFF7ED;
+
     /* Status Indicators */
     --stat-live-bg: #DCFCE7;
     --stat-live-text: #15803D;
@@ -795,6 +798,11 @@ body {
 .dev-jaiho-edge {
     background: var(--brand-edge-bg);
     color: var(--brand-edge);
+}
+
+.dev-jaiho-digital {
+    background: var(--brand-digital-bg);
+    color: var(--brand-digital);
 }
 
 .launch-btn {
