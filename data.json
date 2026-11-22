@@ -269,7 +269,35 @@
       "features": ["Geolocation Lookup", "No API Key", "CORS Enabled", "Fast Response"],
       "link": "https://jaiho-ip.vercel.app/api_docs.html",
       "icon": "fa-server"
+    },    
+    {
+      "id": "jaiho-super-simple-office",
+      "name": "Jaiho Super Simple Office",
+      "tagline": "Your Complete Office Suite. 100% Offline. Zero Cloud. Zero Subscriptions.",
+      "category": "software",
+      "status": "Live",
+      "version": "v0.1.0",
+      "developedBy": "Jaiho Digital",
+      "techStack": ["Python", "PySide6 / Qt", "SQLite", "SQLite WAL", "Native File Formats", "Windows x64"],
+      "description": "A complete offline office productivity suite with 15 standalone apps for documents, spreadsheets, PDFs, presentations, scanning, OCR, notes, tasks, and more. Privacy-first, subscription-free, and built for Windows.",
+      "features": [
+        "Unified JaihoOffice Launcher",
+        "100% Offline & Privacy-First",
+        "Document, Spreadsheet & PPT",
+        "PDF, Scanner & OCR",
+        "Notes, Tasks & Calendar",
+        "Focus & Productivity Tools",
+        "File Conversion Utilities",
+        "Same-Network LAN Chat",
+        "SQLite WAL Database Storage",
+        "Automatic Local Backups",
+        "No Subscriptions or Cloud Accounts",
+        "Portable Windows ZIP Distribution"
+      ],
+      "link": "https://supersimpleoffice.vercel.app/",
+      "icon": "fa-briefcase"
     },
+
     {
       "id": "jaiho-labsync",
       "name": "Jaiho Lab Sync",
