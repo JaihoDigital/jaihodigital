@@ -453,6 +453,20 @@
       "icon": "fa-key"
     },
     {
+      "id": "jtserve-jlink",
+      "name": "Jaiho Links",
+      "tagline": "Connect Every Link",
+      "category": "webapp",
+      "status": "Live",
+      "version": "v1.0",
+      "developedBy": "Jaiho TechServe",
+      "techStack": ["JS", "Web"],
+      "description": "A simple web utility to create a single page with all your important links, making it easy to share your online presence.",
+      "features": ["Link Aggregation", "Customizable Layout", "Social Media Integration", "Easy Sharing"],
+      "link": "https://jaiholinks.vercel.app/",
+      "icon": "fa-link"
+    },
+    {
       "id": "edtech",
       "name": "Its Arc EdTech",
       "tagline": "Learning Platform",
