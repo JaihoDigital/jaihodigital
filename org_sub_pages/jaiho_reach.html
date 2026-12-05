@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jaiho Reach | Digital Marketing, SEO &amp; Brand Growth</title>
+    <title>Jaiho Reach | Thoughtful Digital Marketing &amp; Brand Growth</title>
     <meta name="description"
-        content="Jaiho Reach helps businesses grow their digital presence with marketing strategy, social media, SEO, website development, and brand building.">
+        content="Jaiho Reach helps businesses build a clear digital presence through social media, website development, SEO, branding, and analytics.">
     <meta name="author" content="Jaiho Digital">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://jaiho-digital.onrender.com/org_sub_pages/jaiho_reach.html">
@@ -14,14 +14,14 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jaiho-digital.onrender.com/org_sub_pages/jaiho_reach.html">
-    <meta property="og:title" content="Jaiho Reach | Digital Marketing, SEO &amp; Brand Growth">
-    <meta property="og:description" content="Jaiho Reach helps businesses grow their digital presence with marketing strategy, social media, SEO, website development, and brand building.">
+    <meta property="og:title" content="Jaiho Reach | Thoughtful Digital Marketing &amp; Brand Growth">
+    <meta property="og:description" content="Jaiho Reach helps businesses build a clear digital presence through social media, website development, SEO, branding, and analytics.">
     <meta property="og:image" content="https://jaiho-digital.onrender.com/logo.png">
     <meta property="og:image:alt" content="Jaiho Digital lion and circuit logo">
     <meta property="og:site_name" content="Jaiho Digital">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Jaiho Reach | Digital Marketing, SEO &amp; Brand Growth">
-    <meta name="twitter:description" content="Jaiho Reach helps businesses grow their digital presence with marketing strategy, social media, SEO, website development, and brand building.">
+    <meta name="twitter:title" content="Jaiho Reach | Thoughtful Digital Marketing &amp; Brand Growth">
+    <meta name="twitter:description" content="Jaiho Reach helps businesses build a clear digital presence through social media, website development, SEO, branding, and analytics.">
     <meta name="twitter:image" content="https://jaiho-digital.onrender.com/logo.png">
     <meta name="twitter:image:alt" content="Jaiho Digital lion and circuit logo">
 
@@ -37,15 +37,15 @@
 
     <style>
         :root {
-            --reach-bg: #1A0A1C;
-            --reach-surface: #2A1A2E;
-            --reach-border: rgba(236, 72, 153, 0.15);
-            --reach-primary: #EC4899;
-            --reach-secondary: #F472B6;
-            --reach-accent: #A855F7;
-            --reach-text: #F9FAFB;
-            --reach-text-muted: #9CA3AF;
-            --reach-gradient: linear-gradient(135deg, #EC4899 0%, #A855F7 100%);
+            --reach-bg: #F7F6F0;
+            --reach-surface: #FFFFFF;
+            --reach-border: #E2E6DC;
+            --reach-primary: #557760;
+            --reach-secondary: #D98F72;
+            --reach-accent: #E5B75D;
+            --reach-text: #29382F;
+            --reach-text-muted: #68766D;
+            --reach-gradient: linear-gradient(135deg, #557760 0%, #78937B 100%);
         }
 
         * {
@@ -775,6 +775,540 @@
                 font-size: 1.2rem;
             }
         }
+
+        /* Jaiho Reach's light, editorial visual system */
+        body {
+            background: var(--reach-bg);
+            color: var(--reach-text);
+        }
+
+        .grid-bg,
+        .glow-orb {
+            display: none;
+        }
+
+        .nav {
+            position: sticky;
+            background: rgba(247, 246, 240, 0.96);
+            border-bottom: 1px solid var(--reach-border);
+            box-shadow: 0 4px 20px rgba(41, 56, 47, 0.04);
+            backdrop-filter: blur(14px);
+        }
+
+        .logo,
+        .nav-links a {
+            color: var(--reach-text);
+        }
+
+        .reach-mark {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #DDE8D9;
+            color: var(--reach-primary);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: -0.06em;
+        }
+
+        .nav-links a:hover,
+        .footer-col a:hover,
+        .footer-bottom-links a:hover {
+            color: var(--reach-primary);
+        }
+
+        .nav-cta,
+        .btn-primary,
+        .cta-btn {
+            background: var(--reach-primary);
+            color: #fff;
+            border-radius: 999px;
+            box-shadow: none;
+        }
+
+        .nav-cta:hover,
+        .btn-primary:hover,
+        .cta-btn:hover {
+            background: #405F49;
+            box-shadow: 0 8px 20px rgba(85, 119, 96, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: auto;
+            padding: 5.5rem 0 5rem;
+        }
+
+        .hero-grid {
+            grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+            gap: clamp(2.5rem, 7vw, 6rem);
+        }
+
+        .badge {
+            background: #EDF1E9;
+            border-color: #E0E7DC;
+            color: #55705C;
+            border-radius: 999px;
+        }
+
+        .badge-dot {
+            background: #D98F72;
+            animation: none;
+        }
+
+        .hero h1 {
+            max-width: 650px;
+            font-size: clamp(3rem, 5.4vw, 5rem);
+            line-height: 1.02;
+            letter-spacing: -0.065em;
+            font-weight: 700;
+        }
+
+        .gradient-text {
+            background: none;
+            color: var(--reach-primary);
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .hero p {
+            max-width: 510px;
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 13px 22px;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary {
+            color: var(--reach-text);
+            background: transparent;
+            border: 1px solid #D5DDD3;
+            border-radius: 999px;
+        }
+
+        .btn-secondary:hover {
+            color: var(--reach-primary);
+            border-color: var(--reach-primary);
+        }
+
+        .hero-profile-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero-profile-links a {
+            color: var(--reach-text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .hero-profile-links a:hover {
+            color: var(--reach-primary);
+        }
+
+        .hero-profile-links i {
+            margin-right: 0.4rem;
+            color: var(--reach-secondary);
+        }
+
+        .reach-editorial-card {
+            position: relative;
+            min-height: 420px;
+            padding: clamp(2rem, 4vw, 3.5rem);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid #DDE5D9;
+            border-radius: 28px;
+            background: #E9EFE5;
+        }
+
+        .reach-editorial-card::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            top: -70px;
+            right: -48px;
+            border-radius: 50%;
+            background: #F2D8C9;
+        }
+
+        .editorial-kicker,
+        .editorial-note,
+        .editorial-tags,
+        .editorial-wordmark,
+        .editorial-rule {
+            position: relative;
+            z-index: 1;
+        }
+
+        .editorial-kicker {
+            margin: 0 0 1.5rem;
+            color: #66796A;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .editorial-wordmark {
+            color: #45634D;
+            font-size: clamp(4.5rem, 9vw, 7.8rem);
+            font-weight: 700;
+            line-height: 0.85;
+            letter-spacing: -0.095em;
+        }
+
+        .editorial-wordmark span {
+            color: var(--reach-secondary);
+        }
+
+        .editorial-rule {
+            width: 64px;
+            height: 2px;
+            margin: 2rem 0 1.25rem;
+            background: #D98F72;
+        }
+
+        .editorial-note {
+            margin: 0;
+            color: #53665A;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        .editorial-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 2rem;
+        }
+
+        .editorial-tags span {
+            padding: 0.4rem 0.75rem;
+            border: 1px solid #D6E0D3;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+            color: #52695A;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .approach-strip {
+            padding: 1.5rem 0;
+            border-color: var(--reach-border);
+            background: #F0F1E9;
+        }
+
+        .stats-grid {
+            gap: 1rem;
+        }
+
+        .stat-item p {
+            margin: 0;
+            color: #53665A;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .section {
+            padding: clamp(4.5rem, 8vw, 7rem) 0;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 3rem;
+        }
+
+        .section-eyebrow {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #8A765F;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            color: var(--reach-text);
+            font-size: clamp(2rem, 4vw, 3.15rem);
+            line-height: 1.12;
+            letter-spacing: -0.055em;
+        }
+
+        .section-header h2 em {
+            color: var(--reach-primary);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 400;
+        }
+
+        .section-header p {
+            max-width: 580px;
+            margin: 0 auto;
+            color: var(--reach-text-muted);
+            font-size: 1rem;
+        }
+
+        .card,
+        .process-step {
+            background: #fff;
+            border: 1px solid var(--reach-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(41, 56, 47, 0.035);
+        }
+
+        .card {
+            padding: 1.8rem;
+        }
+
+        .card:hover,
+        .process-step:hover {
+            transform: translateY(-3px);
+            border-color: #C7D4C5;
+            box-shadow: 0 14px 30px rgba(41, 56, 47, 0.08);
+        }
+
+        .card-icon {
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 14px;
+            background: #EDF2E9;
+            color: var(--reach-primary);
+            font-size: 1.15rem;
+        }
+
+        .card h3,
+        .process-step h3 {
+            color: var(--reach-text);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .card p,
+        .process-step p {
+            color: var(--reach-text-muted);
+            line-height: 1.7;
+        }
+
+        .process-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .process-step {
+            padding: 1.5rem 1.25rem;
+            text-align: left;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            margin: 0 0 1.25rem;
+            border-radius: 12px;
+            background: #E8EFE4;
+            color: var(--reach-primary);
+            font-size: 0.9rem;
+        }
+
+        .process-step h3 {
+            margin-bottom: 0.55rem;
+        }
+
+        .cta-section {
+            margin: 0;
+            padding: clamp(2.5rem, 6vw, 4.5rem);
+            border: 1px solid #E4DFD2;
+            border-radius: 26px;
+            background: #F1EADF;
+        }
+
+        .cta-section::before {
+            display: none;
+        }
+
+        .cta-section h2 {
+            color: var(--reach-text);
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            letter-spacing: -0.05em;
+        }
+
+        .cta-section p {
+            color: var(--reach-text-muted);
+            line-height: 1.75;
+        }
+
+        .footer {
+            border-color: var(--reach-border);
+        }
+
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            flex-basis: 36px;
+            border-color: var(--reach-border);
+            background: #fff;
+            color: #66766A;
+        }
+
+        .footer-socials a:hover {
+            color: var(--reach-primary);
+            border-color: #B8C9B7;
+            background: #EDF2E9;
+        }
+
+        .footer-col h4 {
+            color: #788378;
+        }
+
+        .footer-col a {
+            color: #536259;
+        }
+
+        .footer-bottom {
+            border-color: var(--reach-border);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr 0.9fr;
+                gap: 2rem;
+                text-align: left;
+            }
+
+            .hero h1 {
+                font-size: clamp(3rem, 6vw, 4rem);
+            }
+
+            .hero p {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+
+            .hero-visual {
+                margin-top: 0;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+
+            .process-step {
+                grid-column: span 2;
+            }
+
+            .process-step:nth-child(4) {
+                grid-column: 2 / span 2;
+            }
+
+            .process-step:nth-child(5) {
+                grid-column: 4 / span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 0 3.5rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.8rem, 12vw, 4rem);
+            }
+
+            .hero-visual {
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            .reach-editorial-card {
+                min-height: 340px;
+                border-radius: 22px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.9rem 1.25rem;
+                text-align: left;
+            }
+
+            .section {
+                padding: 4.5rem 0;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.8rem;
+            }
+
+            .process-step,
+            .process-step:nth-child(4),
+            .process-step:nth-child(5) {
+                grid-column: auto;
+            }
+
+            .process-step:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+                width: calc(50% - 0.4rem);
+                justify-self: center;
+            }
+
+            .cta-section {
+                padding: 2.5rem 1.4rem;
+            }
+
+            .footer-grid {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .container {
+                padding: 0 1.15rem;
+            }
+
+            .hero-profile-links {
+                gap: 0.75rem 1rem;
+            }
+
+            .hero-profile-links a {
+                font-size: 0.82rem;
+            }
+
+            .process-step {
+                padding: 1.15rem;
+            }
+
+            .process-step:last-child:nth-child(odd) {
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
@@ -787,7 +1321,7 @@
     <nav class="nav">
         <div class="container nav-content">
             <a href="../index.html" class="logo">
-                <i class="fas fa-bullhorn"></i>
+                <span class="reach-mark" aria-hidden="true">JR</span>
                 <span>Jaiho Reach</span>
             </a>
             <ul class="nav-links">
@@ -809,22 +1343,25 @@
                         <span class="badge-dot"></span>
                         A Jaiho Digital Subsidiary
                     </div>
-                    <h1>From Setup to <br><span class="gradient-text">Digital Success</span></h1>
-                    <p>We help businesses establish their complete digital presence across all platforms. From
-                        professional emails to stunning websites, we handle your entire digital transformation.</p>
+                    <h1>Show up well.<br><span class="gradient-text">Grow with purpose.</span></h1>
+                    <p>Practical help with the parts of your online presence that take time: a clear website, consistent social channels, local search, and the basics that make them work together.</p>
                     <div class="hero-buttons">
                         <a href="#contact" class="btn-primary"><i class="fas fa-rocket"></i> Get Started</a>
                         <a href="#services" class="btn-secondary">Explore Services</a>
                     </div>
+                    <div class="hero-profile-links">
+                        <a href="https://instagram.com/jaihoreach" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> @jaihoreach</a>
+                        <a href="https://jaiholinks.vercel.app/jlc/jaihoreach.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> All Jaiho Reach links</a>
+                    </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="orbit-container">
-                        <div class="center-logo"><i class="fas fa-bullhorn"></i></div>
-                        <div class="orbit">
-                            <div class="orbit-item"><i class="fab fa-instagram"></i></div>
-                            <div class="orbit-item"><i class="fab fa-facebook"></i></div>
-                            <div class="orbit-item"><i class="fab fa-youtube"></i></div>
-                            <div class="orbit-item"><i class="fab fa-google"></i></div>
+                    <div class="reach-editorial-card">
+                        <p class="editorial-kicker">A calmer way to grow online</p>
+                        <div class="editorial-wordmark" aria-hidden="true">reach<span>.</span></div>
+                        <div class="editorial-rule"></div>
+                        <p class="editorial-note">Clear message.<br>Consistent presence.<br>Room to grow.</p>
+                        <div class="editorial-tags" aria-label="Jaiho Reach services">
+                            <span>Strategy</span><span>Design</span><span>Growth</span>
                         </div>
                     </div>
                 </div>
@@ -832,25 +1369,17 @@
         </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="stats-section">
+    <!-- Approach strip -->
+    <section class="stats-section approach-strip" aria-label="Jaiho Reach approach">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat-item">
-                    <h3>100+</h3>
-                    <p>Businesses Launched</p>
+                <div class="stat-item"><p>Listen before recommending</p>
                 </div>
-                <div class="stat-item">
-                    <h3>6+</h3>
-                    <p>Platforms Covered</p>
+                <div class="stat-item"><p>Keep the scope clear</p>
                 </div>
-                <div class="stat-item">
-                    <h3>24h</h3>
-                    <p>Average Setup Time</p>
+                <div class="stat-item"><p>Build for everyday use</p>
                 </div>
-                <div class="stat-item">
-                    <h3>100%</h3>
-                    <p>Client Satisfaction</p>
+                <div class="stat-item"><p>Learn from what works</p>
                 </div>
             </div>
         </div>
@@ -860,8 +1389,9 @@
     <section id="services" class="section">
         <div class="container">
             <div class="section-header">
-                <h2>What We <span class="gradient-text">Offer</span></h2>
-                <p>Everything your business needs to succeed in the digital world</p>
+                <span class="section-eyebrow">Thoughtful support, start to finish</span>
+                <h2>Build a digital presence that feels like <em>you.</em></h2>
+                <p>Choose the pieces you need, then bring them together with one clear direction.</p>
             </div>
 
             <div class="cards-grid">
@@ -873,8 +1403,8 @@
 
                 <div class="card">
                     <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <h3>Google Business</h3>
-                    <p>Complete Google My Business setup with local SEO optimization for maximum visibility.</p>
+                    <h3>Google Business Profile</h3>
+                    <p>Set up your Business Profile and keep essential local search information clear and accurate.</p>
                 </div>
 
                 <div class="card">
@@ -908,40 +1438,36 @@
     <section id="process" class="section">
         <div class="container">
             <div class="section-header">
-                <h2>Our Proven <span class="gradient-text">Process</span></h2>
-                <p>From first contact to full digital presence</p>
+                <span class="section-eyebrow">A clear, collaborative workflow</span>
+                <h2>Good work happens <em>step by step.</em></h2>
+                <p>We keep the process practical, transparent, and shaped around your business.</p>
             </div>
 
             <div class="process-grid">
                 <div class="process-step">
                     <div class="step-number">1</div>
-                    <h4>Discovery</h4>
-                    <p>Gather your business details and goals</p>
+                    <h3>Listen</h3>
+                    <p>Understand your business, audience, goals, and what is already working.</p>
                 </div>
                 <div class="process-step">
                     <div class="step-number">2</div>
-                    <h4>Email</h4>
-                    <p>Professional branded email setup</p>
+                    <h3>Plan</h3>
+                    <p>Choose the right channels and agree on a clear, realistic direction.</p>
                 </div>
                 <div class="process-step">
                     <div class="step-number">3</div>
-                    <h4>Google</h4>
-                    <p>Google Business profile creation</p>
+                    <h3>Create</h3>
+                    <p>Shape your brand, website, business profile, and social foundations.</p>
                 </div>
                 <div class="process-step">
                     <div class="step-number">4</div>
-                    <h4>Social</h4>
-                    <p>All platforms with consistent branding</p>
+                    <h3>Launch</h3>
+                    <p>Publish the work, connect the essentials, and make it easy to find you.</p>
                 </div>
                 <div class="process-step">
                     <div class="step-number">5</div>
-                    <h4>Website</h4>
-                    <p>Professional website by TechServe</p>
-                </div>
-                <div class="process-step">
-                    <div class="step-number">6</div>
-                    <h4>Launch</h4>
-                    <p>SEO optimization and go-live</p>
+                    <h3>Learn &amp; refine</h3>
+                    <p>Review what people respond to and make thoughtful improvements over time.</p>
                 </div>
             </div>
         </div>
@@ -951,10 +1477,10 @@
     <section id="contact">
         <div class="container">
             <div class="cta-section">
-                <h2>Ready to Launch Your <span class="gradient-text">Digital Presence</span>?</h2>
-                <p>Join the businesses that trust Jaiho Reach for their complete digital transformation.</p>
+                <h2>Have a project in mind?</h2>
+                <p>Tell us what you’re working on. We’ll talk through what would help and where to start.</p>
                 <a href="mailto:jaihodigital@gmail.com" class="cta-btn">
-                    <i class="fas fa-envelope"></i> Get Started Today
+                    <i class="fas fa-envelope"></i> Start a conversation
                 </a>
             </div>
         </div>
@@ -966,7 +1492,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="../index.html" class="logo">
-                        <i class="fas fa-cube"></i>
+                        <span class="reach-mark" aria-hidden="true">JR</span>
                         <span>Jaiho Digital</span>
                     </a>
                     <p>Tech For Earth, Tech For All. Building the future through AI, Quantum Computing, IoT, and
@@ -979,7 +1505,8 @@
                                 class="fab fa-youtube"></i></a>
                         <a href="https://www.linkedin.com/company/jaihoailabs" aria-label="LinkedIn"><i
                                 class="fab fa-linkedin-in"></i></a>
-                        <a href="https://jaiholinks.vercel.app/jlc/jaihodigital.html" aria-label="All Jaiho Links" title="All Jaiho Links" target="_blank" rel="noopener noreferrer"><i class="fas fa-link"></i></a>
+                        <a href="https://instagram.com/jaihoreach" aria-label="Jaiho Reach on Instagram" title="Jaiho Reach on Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                        <a href="https://jaiholinks.vercel.app/jlc/jaihoreach.html" aria-label="Jaiho Reach links" title="Jaiho Reach links" target="_blank" rel="noopener noreferrer"><i class="fas fa-link"></i></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -989,6 +1516,8 @@
                     <a href="https://jaihotechserve.onrender.com" target="_blank">Jaiho TechServe</a>
                     <a href="page_edge.html">Jaiho Edge</a>
                     <a href="jaiho_reach.html">Jaiho Reach</a>
+                    <a href="https://instagram.com/jaihoreach" target="_blank" rel="noopener noreferrer">Jaiho Reach on Instagram</a>
+                    <a href="https://jaiholinks.vercel.app/jlc/jaihoreach.html" target="_blank" rel="noopener noreferrer">All Jaiho Reach links</a>
                 </div>
                 <div class="footer-col">
                     <h4>Resources</h4>
