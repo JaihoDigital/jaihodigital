@@ -398,6 +398,14 @@ h1 {
     object-fit: contain;
 }
 
+.parent-logo-wrap {
+    width: 72px;
+    height: 72px;
+    padding: 3px;
+    background: var(--bg-body);
+    border-color: rgba(230, 81, 0, 0.2);
+}
+
 .brand-monogram {
     color: #2563EB;
     background: linear-gradient(145deg, #EFF6FF, #DBEAFE);
@@ -449,6 +457,17 @@ h1 {
 
 .link-btn:hover {
     gap: 10px;
+}
+
+.diagonal-arrow {
+    display: inline-block;
+    font-size: 1.15em;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.link-btn:hover .diagonal-arrow {
+    transform: translate(2px, -2px);
 }
 
 .status-badge {
