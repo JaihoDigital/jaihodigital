@@ -85,7 +85,7 @@ function initCarousel() {
         <div class="carousel-slide" style="background: ${item.bannerGradient || 'linear-gradient(135deg, #1e293b, #0f172a)'}">
             <div class="slide-content">
                 <span class="slide-badge"><i class="fas fa-star"></i> Featured Innovation</span>
-                <h1 class="slide-title">${item.name}</h1>
+                <h2 class="slide-title">${item.name}</h2>
                 <p class="slide-desc">${item.tagline || item.description}</p>
                 <button class="action-btn" style="width: auto; padding: 12px 24px; background: white; color: black;" onclick="openModal('${item.id}')">
                     Explore Platform

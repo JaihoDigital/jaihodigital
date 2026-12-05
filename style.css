@@ -557,16 +557,17 @@ footer {
 
 .socials-container {
     display: flex;
-    gap: 12px;
+    gap: 8px;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .socials-container a {
     font-size: 1.1rem;
     transition: 0.3s;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -609,6 +610,11 @@ footer {
 
 .socials-container a.linkedin:hover {
     background: #0A66C2;
+    color: white;
+}
+
+.socials-container a.all-links:hover {
+    background: var(--primary);
     color: white;
 }
 
@@ -839,6 +845,19 @@ footer {
     .footer-bottom {
         flex-direction: column;
         text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .socials-container {
+        gap: 5px;
+    }
+
+    .socials-container a {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        font-size: 1rem;
     }
 }
 

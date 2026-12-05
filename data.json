@@ -23,7 +23,7 @@
       "description": "Advanced AI-augmented reverse engineering framework. Strips raw software artifacts down to their structural properties, mappings, and behavioral traits using secure local LLMs.",
       "features": ["AI", "Reverse Engineering", "ML Models Engineering", "Decompiler"],
       "link": "products_pages/fabx.html",
-      "icon": "fa-robot",
+      "icon": "fa-code-branch",
       "bannerGradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
     },
     {
@@ -269,7 +269,21 @@
       "features": ["Geolocation Lookup", "No API Key", "CORS Enabled", "Fast Response"],
       "link": "https://jaiho-ip.vercel.app/api_docs.html",
       "icon": "fa-server"
-    },    
+    },
+        {
+      "id": "jlab-s2g-sdk",
+      "name": "Safetensor to GGUF SDK",
+      "tagline": "Convert Safetensor Models to GGUF Format",
+      "category": "api",
+      "status": "Live",
+      "version": "v1.0",
+      "developedBy": "Jaiho Labs",
+      "techStack": ["Python", "PyTorch", "Hugging Face"],
+      "description": "Python SDK to convert Safetensor models to GGUF format for compatibility with various AI frameworks and tools.",
+      "features": ["Safetensor to GGUF Conversion", "Supports Multiple Model Architectures", "Easy-to-Use API", "Command-Line Interface"],
+      "link": "https://github.com/JaihoLabs/safetensor-to-gguf",
+      "icon": "fa-code"
+    },
     {
       "id": "jaiho-super-simple-office",
       "name": "Jaiho Super Simple Office",
@@ -353,6 +367,20 @@
       "features": ["Verse Retrieval", "Metadata Validation", "NLP Ready", "pip installable"],
       "link": "https://pypi.org/project/gita-py/",
       "icon": "fa-book-open"
+    },
+        {
+      "id": "jlab-nano-ocr",
+      "name": "Nano OCR",
+      "tagline": "Lightweight OCR Python Library",
+      "category": "software",
+      "status": "Live",
+      "version": "v1.0",
+      "developedBy": "Jaiho Labs",
+      "techStack": ["Python", "PyPI", "OCR"],
+      "description": "Python library for fast and accurate optical character recognition (OCR) on images and PDFs, optimized for low-resource environments.",
+      "features": ["Fast & Accurate", "Low-Resource Optimized", "Image & PDF Support", "pip installable"],
+      "link": "https://pypi.org/project/nano-ocr/",
+      "icon": "fa-magnifying-glass"
     },
     {
       "id": "j-invoice",
